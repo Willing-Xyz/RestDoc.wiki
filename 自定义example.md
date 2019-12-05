@@ -17,7 +17,22 @@
 }
 ```
 
-指定example规则如下：
+指定example有两种方式，一种是通过javadoc tag，一种通过注解指定。
+注解可以放在参数、方法和字段上。
+如：
+```
+@Example("🙂2019-10-01 22:22:32🙂")
+private LocalDateTime _localDateTimeByAnnotation;
+@Example("getNameByAnnotation")
+public String getNameByAnnotation() {
+    return null;
+}
+public void setTitleByAnnotation(@Example("setTitleByAnnotation") String title)
+{
+}
+```
+
+javadoc tag指定example规则如下：
 
 1. 对于controller里的方法，通过 `paramExample` tag指定，格式为：`paramExample paramName comment`。
   对于返回值，通过 `returnExample` tag 指定。
